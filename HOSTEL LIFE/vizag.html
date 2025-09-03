@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vizag Hostel - Girls Hostel</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Copy base styles from Index.html */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #fff8f5;
+            color: #333;
+        }
+
+        .section-images {
+             display: flex;
+             gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+       }
+
+        .section-images img {
+            width: 30%;
+            border-radius: 10px;
+            object-fit: cover;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .section-images img:hover {
+            transform: scale(1.05);
+        }
+
+        .location-details {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #e91e63;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 20px;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 400px;
+            margin: 20px 0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .image-location-info {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        .image-location-info.active {
+            display: block;
+        }
+
+        .location-btn {
+            display: inline-block;
+            padding: 8px 16px;
+            background-color: #e91e63;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 5px;
+            font-size: 14px;
+        }
+
+        .location-btn:hover {
+            background-color: #c2185b;
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .image-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .image-card-content {
+            padding: 20px;
+        }
+
+        .image-card h3 {
+            color: #c2185b;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <a href="Index.html" class="back-btn">← Back to Home</a>
+
+    <div class="location-details">
+        <h1>Vizag Girls Hostel</h1>
+        <h2>Our Hostel Buildings & Locations</h2>
+        <p><strong>Main Contact:</strong> +91-6309355451</p>
+        
+        <div class="image-grid">
+            <!-- Building 1 -->
+            <div class="image-card">
+                <img src="vizag builiding.jpeg" alt="Vizag Building 1" onclick="showLocation('building1')">
+                <div class="image-card-content">
+                    <h3>Main Hostel Building</h3>
+                    <p><strong>Address:</strong> Near Beach Road, MVP Colony, Vizag - 530017</p>
+                    <p><strong>Nearest Landmarks:</strong></p>
+                    <ul>
+                        <li>🏖️ RK Beach (0.5 km)</li>
+                        <li>🎓 AU Engineering College (1 km)</li>
+                        <li>🚉 Railway Station (3 km)</li>
+                        <li>*** AVAIALABILITY-NON-AC***</li>
+                        <li>***PRIZE-50000***</li>
+                    </ul>
+                    <a href="https://maps.google.com/?q=17.728494,83.31838" target="_blank" class="location-btn">📍 View on Google Maps</a>
+                </div>
+            </div>
+
+            <!-- Building 2 -->
+            <div class="image-card">
+                <img src="vizag builiding 2.jpeg" alt="Vizag Building 2" onclick="showLocation('building2')">
+                <div class="image-card-content">
+                    <h3>Annex Building</h3>
+                    <p><strong>Address:</strong> Seethammadhara, Vizag - 530013</p>
+                    <p><strong>Nearest Landmarks:</strong></p>
+                    <ul>
+                        <li>🏥 KGH Hospital (1.5 km)</li>
+                        <li>🛒 CMR Central Mall (0.8 km)</li>
+                        <li>🎬 CMR Central (0.8 km)</li>
+                        <li>***AVAILABILITY-AC***</li>
+                       <li>***PRICE-80000***</li>
+                     </ul>
+                    <a href="https://maps.google.com/?q=17.7400,83.3200" target="_blank" class="location-btn">📍 View on Google Maps</a>
+                </div>
+            </div>
+
+            <!-- Building 3 -->
+            <div class="image-card">
+                <img src="vizag building  3.jpeg" alt="Vizag Building 3" onclick="showLocation('building3')">
+                <div class="image-card-content">
+                    <h3>Premium Hostel Block</h3>
+                    <p><strong>Address:</strong> PM Palem, Madhurawada, Vizag - 530041</p>
+                    <p><strong>Nearest Landmarks:</strong></p>
+                    <ul>
+                        <li>🎓 GITAM University (0.3 km)</li>
+                        <li>🏪 PM Palem Market (0.5 km)</li>
+                        <li>🚌 Bus Stand (0.2 km)</li>
+                        <li>***AVAILABILITY-AC***</li>
+                        <li>***PRICE-100000***</li>
+                    </ul>
+                    <a href="https://maps.google.com/?q=17.7500,83.3300" target="_blank" class="location-btn">📍 View on Google Maps</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interactive Map Section -->
+        <div class="map-container">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3798.356645428632!2d83.31838!3d17.728494!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a39431389778c2d%3A0x99720a4f40eb63d4!2sAndhra%20University!5e0!3m2!1sen!2sin!4v1703566778721!5m2!1sen!2sin"
+                width="100%" 
+                height="100%" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+
+        <!-- Additional Location Information -->
+        <div class="image-location-info" id="building1">
+            <h3>Main Hostel Building - Detailed Information</h3>
+            <p><strong>Exact Coordinates:</strong> 17.728494°N, 83.318380°E</p>
+            <p><strong>Google Maps Link:</strong> <a href="https://maps.google.com/?q=17.728494,83.31838" target="_blank">https://maps.google.com/?q=17.728494,83.31838</a></p>
+            <p><strong>Transportation:</strong> Auto-rickshaws available 24/7, Bus routes 1, 5, and 12</p>
+        </div>
+
+        <div class="image-location-info" id="building2">
+            <h3>Annex Building - Detailed Information</h3>
+            <p><strong>Exact Coordinates:</strong> 17.740000°N, 83.320000°E</p>
+            <p><strong>Google Maps Link:</strong> <a href="https://maps.google.com/?q=17.7400,83.3200" target="_blank">https://maps.google.com/?q=17.7400,83.3200</a></p>
+            <p><strong>Transportation:</strong> Walking distance to major attractions, Auto-rickshaw stand nearby</p>
+        </div>
+
+        <div class="image-location-info" id="building3">
+            <h3>Premium Hostel Block - Detailed Information</h3>
+            <p><strong>Exact Coordinates:</strong> 17.750000°N, 83.330000°E</p>
+            <p><strong>Google Maps Link:</strong> <a href="https://maps.google.com/?q=17.7500,83.3300" target="_blank">https://maps.google.com/?q=17.7500,83.3300</a></p>
+            <p><strong>Transportation:</strong> University shuttle service, Local buses every 15 minutes</p>
+        </div>
+    </div>
+
+    <script>
+        function showLocation(buildingId) {
+            // Hide all location info
+            const allInfo = document.querySelectorAll('.image-location-info');
+            allInfo.forEach(info => info.classList.remove('active'));
+            
+            // Show selected location info
+            const selectedInfo = document.getElementById(buildingId);
+            if (selectedInfo) {
+                selectedInfo.classList.add('active');
+                selectedInfo.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>
